@@ -21,10 +21,11 @@ def dog_image_gallery():
       errors.append("Oops! Plese choose a breed.")
     if breed:
       response = requests.get("https://dog.ceo/api/breed/" + check_breed(breed) + "/images/random/30")
-      data = resonse.json()
-      dog_image = data["message"]
+      data = response.json()
+      dog_images = data["message"]
       print(data)
-  return render_template("dogs.html")
+      return render_template("dogs.html", images=dog_images, breed=prettify_dog_breed(breed), errors=[])
+  return render_template("dogs.html", images=[], breed="", errors=errors)
 
 
 app.debug = True

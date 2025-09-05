@@ -161,8 +161,12 @@
     </form>
   </div>
   <div class="content">
-    <img class="dogimage" src="https://images.dog.ceo/breeds/corgi-cardigan/n02113186_2431.jpg"
-      alt="Corgi swimming near the shore">
+    <h2>{{breed}}</h2>
+    {% for image in images %}
+    <div class="dogcontainer">
+      <img class="dogimage" src={{image}} alt={{breed}} />
+    </div>
+    {% endfor %} 
   </div>
 </body>
 
