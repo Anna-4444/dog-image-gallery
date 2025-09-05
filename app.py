@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+
 import requests
 
 #imports a dictionary of data from dog_breeds.py and "prettifies", or styles, the dog names when they appear in the HTML page
@@ -16,6 +17,13 @@ def dog_image_gallery():
   errors = []
   if request.method == "POST":
     breed = request.form.get("breed")
+    if not breed:
+      errors.append("Oops! Plese choose a breed.")
+    if breed:
+      response = requests.get("https://dog.ceo/api/breed/" + check_breed(breed) + "/images/random/30")
+      data = resonse.json()
+      dog_image = data["message"]
+      print(data)
   return render_template("dogs.html")
 
 
